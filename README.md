@@ -1,0 +1,61 @@
+# 三个能直接用的东西
+
+不写"理论上支持"。每个仓库第一屏先讲**哪部分不是我们写的**、**什么环境跑不了**，然后才是怎么装。
+
+| 仓库 | 解决什么问题 | 原创部分 | 跑不了的环境 |
+|---|---|---|---|
+| **[pdfa-offline-kit](https://github.com/haogepan1-netizen/pdfa-offline-kit)** | 判断一份 PDF 是不是 PDF/A、不合规时指出违反 ISO 19005 哪几条；转 PDF/A-1b/2b/3b 并自动复验 | 977 行（安装脚本 + 自检 + `pdfa` 命令外壳） | 安卓 / Termux、Alpine 等 musl、distroless、ARM、macOS、Windows |
+| **[archive-offline-kit](https://github.com/haogepan1-netizen/archive-offline-kit)** | 机器上连 `unzip` 和 `python3` 都没有时，先给它这两样 | 299 行（安装脚本 + 8 项自检） | 同上 |
+| **[wps-kdocs-mcp](https://github.com/haogepan1-netizen/wps-kdocs-mcp)** | 让 WorkBuddy 读写金山文档 / WPS 个人版云盘 | 726 行 Python + 技能文档 | 非 WorkBuddy 的客户端、手机端、WPS 365 企业版 |
+
+---
+
+## 怎么选
+
+**要处理 PDF 归档合规** → `pdfa-offline-kit`。三个包共 542MB，拆开是因为下坏了不用全重下。
+
+**机器太干净，连解压都解不了** → `archive-offline-kit`。它不解决 PDF，只解决"从零到能跑脚本"这一步。
+
+**想让 AI 直接读你的金山文档** → `wps-kdocs-mcp`。这套一半靠人一半靠 AI，分工表在第一屏，别让 AI 硬试人的那几步。
+
+---
+
+## 三个仓库共同的规矩
+
+**一、先说不自研。**
+
+`pdfa` 和 `archive` 里的引擎一行都不是我们写的——veraPDF 是 veraPDF 联盟的，qpdf 是 Jay Berkenbilt 的，CPython 是 Python 软件基金会的，7-Zip 是 Igor Pavlov 的，26 个 wheel 各有作者。我们做的是**收集、核对来源、打包、写一层能用的外壳**。作者与许可见各仓库的 `THIRD-PARTY-NOTICES.md`。
+
+**二、给上游哈希，让你能自己核。**
+
+从网盘下到的 `7z.tar.xz`，你没法判断有没有被塞东西。这里每个文件都附上游官方发布的 SHA256 对照值，`sha256sum` 一跑就知道对不对——这是"跳过收集步骤"和"闭眼下压缩包"的区别。
+
+**三、写清跑不了的场景。**
+
+"没测过"和"设计上就不支持"是两回事。三个仓库都有 `docs/PLATFORMS.md`，把不支持的平台逐条列出并说明原因（ABI 不兼容 / 没有持久磁盘 / 拿不到文件 / 没有 shell），而不是留一句"兼容性良好"。
+
+---
+
+## 不信就自己验
+
+```bash
+# 装完立刻自检，任何一项失败就停，不留半残环境
+curl -fsSLO https://raw.githubusercontent.com/haogepan1-netizen/pdfa-offline-kit/main/install-all.sh
+sudo sh install-all.sh
+pdfa check 你的文件.pdf
+```
+
+`pdfa` 的自检是双向的：内置一份不合规 PDF 判 `FAIL`，转成 PDF/A-2b 后判 `PASS`——只会说"通过"的检测脚本没有意义。
+
+---
+
+## 其他仓库
+
+成熟度和上面三个不在一个层级，按需看：
+
+- `PDF-Toolchain`、`DSH-ToolCatalog`、`HeadlessBrowser-Toolchain`、`Android-BuildToolchain` — DeepSeek Harness 的插件与工具链
+- `Android-cloud` — 安卓本地文件库：局域网网页浏览 + 离线快照
+- `suaf43-combined-package` — 文档交付件与可复现构建源码
+- `PDF-Toolchain-Offline` — **已归档**，内容并入 `pdfa-offline-kit`
+
+没有赞助、没有付费版、没有"加微信领取"。
