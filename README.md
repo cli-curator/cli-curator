@@ -6,9 +6,9 @@
 
 | 仓库 | 解决什么问题 | 原创 | 跑不了的环境 |
 |---|---|---|---|
-| **[pdfa-offline-kit](https://github.com/haogepan1-netizen/pdfa-offline-kit)** | 判断 PDF 是不是 PDF/A、不合规时指出违反 ISO 19005 哪几条；转 PDF/A-1b/2b/3b 并复验 | 977&nbsp;行 | 安卓 / Termux、Alpine 等 musl、distroless、ARM、macOS、Windows |
-| **[archive-offline-kit](https://github.com/haogepan1-netizen/archive-offline-kit)** | 机器上连 `unzip` 和 `python3` 都没有时，先给它这两样 | 299&nbsp;行 | 同上 |
-| **[wps-kdocs-mcp](https://github.com/haogepan1-netizen/wps-kdocs-mcp)** | 让 WorkBuddy 读写金山文档 / WPS 个人版云盘 | 726&nbsp;行 | 非 WorkBuddy 客户端、手机端、WPS 365 企业版 |
+| **[pdfa-offline-kit](https://github.com/cli-curator/pdfa-offline-kit)** | 判断 PDF 是不是 PDF/A、不合规时指出违反 ISO 19005 哪几条；转 PDF/A-1b/2b/3b 并复验 | 977&nbsp;行 | 安卓 / Termux、Alpine 等 musl、distroless、ARM、macOS、Windows |
+| **[archive-offline-kit](https://github.com/cli-curator/archive-offline-kit)** | 机器上连 `unzip` 和 `python3` 都没有时，先给它这两样 | 299&nbsp;行 | 同上 |
+| **[wps-kdocs-mcp](https://github.com/cli-curator/wps-kdocs-mcp)** | 让 WorkBuddy 读写金山文档 / WPS 个人版云盘 | 726&nbsp;行 | 非 WorkBuddy 客户端、手机端、WPS 365 企业版 |
 
 （"原创"指我们自己写的安装脚本、自检和外壳代码；引擎全是上游原件，逐项列在各仓库的 `THIRD-PARTY-NOTICES.md`。）
 
@@ -44,7 +44,7 @@
 
 ```bash
 # 装完立刻自检，任何一项失败就停，不留半残环境
-curl -fsSLO https://raw.githubusercontent.com/haogepan1-netizen/pdfa-offline-kit/main/install-all.sh
+curl -fsSLO https://raw.githubusercontent.com/cli-curator/pdfa-offline-kit/main/install-all.sh
 sudo sh install-all.sh
 pdfa check 你的文件.pdf
 ```
