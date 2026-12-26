@@ -23,3 +23,8 @@
 2. **SHA256 核对 / SHA256-verified** — 每个二进制附哈希，装之前先核对。 / Every binary ships with a hash to verify before installing.
 3. **离线优先 / Offline-first** — 装好之后断网也能跑。 / Once installed, it runs without a network.
 4. **零魔法 / Zero magic** — 没有黑盒步骤，失败就明说。 / No black-box steps; failures are stated plainly.
+
+## Gitea 镜像 / Gitea mirrors
+
+- **[synss](https://gitea.com/cli-curator/synss)** — Gitea 镜像 / Gitea mirror
+- **[whif](https://gitea.com/cli-curator/whif)** — Gitea 镜像 / Gitea mirror
